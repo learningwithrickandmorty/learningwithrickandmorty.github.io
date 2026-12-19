@@ -14,6 +14,7 @@ body{margin:0;background:var(--slate);color:var(--paper);font:400 18px/1.6 "Bric
 img{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
+.sheet :focus-visible{outline-color:var(--mint-deep)}
 
 /* Top bar */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1080px;margin:0 auto;padding:18px 22px}
@@ -21,7 +22,6 @@ a{color:inherit}
 .brand img{width:40px;height:40px;border-radius:11px}
 .icons{display:flex;gap:6px}
 .icons a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--paper);background:var(--slate-2);transition:background .15s,color .15s}
-.icons a:hover{background:var(--mint);color:var(--slate)}
 .icons svg{width:18px;height:18px;fill:currentColor}
 
 /* Hero: words left, portal right */
@@ -35,13 +35,13 @@ a{color:inherit}
 
 /* The portal: an original ring of light the cast steps out of */
 .portal{position:relative;height:440px;isolation:isolate}
-.ring{position:absolute;left:50%;top:44%;width:330px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:-1;
+.ring{border:0;padding:0;cursor:pointer;position:absolute;left:50%;top:44%;width:330px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:-1;
   background:radial-gradient(circle at 50% 50%,#eafff8 0 10%,#a8f7df 22%,#4fd9b1 40%,#1d8f78 56%,#123a46 70%,transparent 71%);
   box-shadow:0 0 70px 18px var(--glow),inset 0 0 40px #0b2a33}
 .ring::before,.ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px dashed #9af5dbaa;animation:spin 26s linear infinite}
 .ring::after{inset:22px;border:2px dotted #e9fff7aa;animation-duration:17s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(1turn)}}
-.cast{position:absolute;bottom:0;filter:drop-shadow(0 10px 18px #0008)}
+.cast{position:absolute;bottom:0;pointer-events:none;filter:drop-shadow(0 10px 18px #0008)}
 .cast.rick{height:400px;left:16%}
 .cast.morty{height:336px;right:12%}
 
@@ -52,7 +52,6 @@ a{color:inherit}
 .sheet h2:first-child{margin-top:0}
 .sheet p,.sheet li{color:var(--ink)}
 .sheet a{color:var(--mint-deep);text-decoration-thickness:1.5px;text-underline-offset:3px}
-.sheet a:hover{color:var(--ink)}
 .note{color:var(--ink-soft);font-size:16px}
 .intro{font-size:20px;line-height:1.55;max-width:36em}
 
@@ -60,22 +59,32 @@ a{color:inherit}
 .guides{list-style:none;padding:0;margin:18px 0 0;border-top:1.5px solid var(--ink)}
 .guides li{border-bottom:1px solid var(--line)}
 .guides a{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:16px 4px;text-decoration:none;color:var(--ink)}
-.guides a:hover .g-title{color:var(--mint-deep)}
 .g-title{font-size:21px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
 .g-date{flex:none;font-size:15px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 
-/* Steps on a guide page: a real sequence, so numbered */
-.steps{list-style:none;counter-reset:step;padding:0;margin:20px 0 0}
-.steps>li{counter-increment:step;position:relative;padding:0 0 26px 64px}
-.steps>li::before{content:counter(step);position:absolute;left:0;top:-4px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-  background:var(--slate);color:var(--mint);font-weight:800;font-size:19px}
-.steps>li:not(:last-child)::after{content:"";position:absolute;left:20px;top:44px;bottom:6px;width:2px;background:var(--line)}
-.steps p{margin:0 0 10px}
-.cmd{position:relative;margin:8px 0 10px;background:var(--slate);border-radius:12px;padding:16px 92px 16px 18px;overflow-x:auto}
+/* Steps on a guide page: a real sequence, so numbered; the number is the tick button */
+.steps{list-style:none;padding:0;margin:14px 0 0}
+.steps>li{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 20px;padding:0 0 26px;scroll-margin-top:24px}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:20px;top:46px;bottom:6px;width:2px;background:var(--line)}
+.num{position:relative;width:42px;height:42px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;
+  background:var(--slate);color:var(--mint);font:800 19px/1 "Bricolage",system-ui,sans-serif;transition:background .2s,color .2s}
+.num::after{content:"";position:absolute;inset:0;border-radius:50%;background:no-repeat center/20px
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142338' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.is-done .num{background:var(--mint);color:transparent}
+.is-done .num::after{opacity:1;transform:none}
+.is-done .step-body>p:first-child{color:var(--ink-soft)}
+.step-body>p{margin:6px 0 10px}
+.progress{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:15px;color:var(--ink-soft)}
+.progress-bar{flex:1;max-width:240px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.progress-bar span{display:block;height:100%;background:var(--mint-deep);transform-origin:left;transform:scaleX(0);transition:transform .35s ease}
+.progress.all{color:var(--mint-deep);font-weight:650}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin:8px 0 10px;background:var(--slate);border-radius:12px;padding:8px 8px 8px 18px}
+.cmd-scroll{overflow-x:auto;padding:8px 0;-webkit-overflow-scrolling:touch}
 .cmd code{font:15px/1.55 var(--mono);color:var(--mint);white-space:pre}
 .cmd code::before{content:"$ ";color:#7f93ad}
-.copy{position:absolute;top:10px;right:10px;font:600 14px/1 "Bricolage",system-ui,sans-serif;background:var(--slate-3);color:var(--paper);border:0;border-radius:8px;padding:9px 12px;cursor:pointer}
-.copy:hover{background:var(--mint);color:var(--slate)}
+.copy.ok{background:var(--mint);color:var(--slate)}
+.copy{font:600 14px/1 "Bricolage",system-ui,sans-serif;background:var(--slate-3);color:var(--paper);border:0;border-radius:8px;padding:9px 12px;cursor:pointer}
 .links{padding-left:20px}.links li{margin:6px 0;overflow-wrap:anywhere}
 .tip{border-left:4px solid var(--mint-deep);padding:4px 0 4px 16px;margin:8px 0 0;color:var(--ink-soft)}
 
@@ -86,13 +95,11 @@ a{color:inherit}
 .social{display:flex;gap:10px;flex-wrap:wrap}
 .social a{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:650;font-size:16px;line-height:1;
   background:var(--ink);color:var(--paper);transition:background .15s,color .15s}
-.social a:hover{background:var(--mint-deep);color:#fff}
 .hero .social a{background:var(--slate-2);color:var(--paper)}
-.hero .social a:hover{background:var(--mint);color:var(--slate)}
 .social svg{width:18px;height:18px;fill:currentColor;flex:none}
 .foot{max-width:820px;margin:0 auto;padding:28px 56px 48px;color:#9fb0c6;font-size:15px}
 .foot nav{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px}
-.foot nav a{color:var(--paper);text-decoration:none}.foot nav a:hover{color:var(--mint)}
+.foot nav a{color:var(--paper);text-decoration:none}
 .foot p{margin:0;max-width:44em}
 
 /* Guide pages: a shorter hero, Rick only */
@@ -117,8 +124,72 @@ a{color:inherit}
   .hero.small .cast.rick{height:140px}
   .hero.small .hero-text{padding:18px 0 40px}
   .sheet{padding:34px 20px 48px;border-radius:18px 18px 0 0}
-  .steps>li{padding-left:54px}
+
   .g-title{font-size:19px}
   .foot{padding:24px 20px 40px}
 }
-@media (prefers-reduced-motion:reduce){.ring::before,.ring::after{animation:none}}
+
+/* Reading bar (scroll-driven where supported; decorative, so no fallback) */
+.readbar{position:fixed;inset:0 0 auto;height:3px;z-index:5;background:var(--mint);transform-origin:left;transform:scaleX(0)}
+@supports (animation-timeline:scroll()){
+  .guide .readbar{animation:read linear both;animation-timeline:scroll(root)}
+  @keyframes read{to{transform:scaleX(1)}}
+}
+body:not(.guide) .readbar{display:none}
+
+/* Home: guide finder */
+.find input{width:100%;margin:14px 0 4px;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:17px}
+.find input:focus{outline:none;border-color:var(--mint-deep);box-shadow:0 0 0 4px #0f7a6122}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Portal: the cast steps out once on load; the ring can be paused */
+.still .ring::before,.still .ring::after{animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference){
+  .cast{animation:step-out .7s cubic-bezier(.2,1.25,.4,1) both}
+  .cast.rick{animation-delay:.15s}.cast.morty{animation-delay:.32s}
+  .ring{animation:open .6s ease-out both}
+  @keyframes step-out{from{opacity:0;transform:translateY(26px) scale(.86)}}
+  @keyframes open{from{opacity:0;transform:scale(.6)}}
+}
+@media (prefers-reduced-motion:reduce){.ring::before,.ring::after{animation:none}.ring{cursor:default}}
+
+/* Mouse and trackpad only: hover states, the portal leaning toward the pointer, the step rail */
+@media (hover:hover) and (pointer:fine){
+  .icons a:hover{background:var(--mint);color:var(--slate)}
+  .copy:hover{background:var(--mint);color:var(--slate)}
+  .sheet a:hover{color:var(--ink)}
+  .social a:hover{background:var(--mint-deep);color:#fff}
+  .hero .social a:hover{background:var(--mint);color:var(--slate)}
+  .foot nav a:hover{color:var(--mint)}
+  .num:hover{background:var(--slate-3)}
+  .is-done .num:hover{background:#9af5db}
+  .guides a{transition:padding .2s ease}
+  .guides a:hover{padding-left:14px;box-shadow:inset 4px 0 0 var(--mint-deep)}
+  .guides a:hover .g-title{color:var(--mint-deep)}
+  .ring,.cast{translate:calc(var(--mx,0) * var(--d,0px)) calc(var(--my,0) * var(--d,0px));transition:translate .5s cubic-bezier(.2,.8,.3,1)}
+  .ring{--d:-10px;translate:calc(-50% + var(--mx,0) * -10px) calc(-50% + var(--my,0) * -10px)}
+  .cast.rick{--d:16px}.cast.morty{--d:24px}
+  .hero.small .cast.rick{translate:calc(-50% + var(--mx,0) * 10px) calc(var(--my,0) * 6px)}
+}
+.rail{display:none}
+@media (hover:hover) and (pointer:fine) and (min-width:1300px){
+  .rail{display:block;position:absolute;top:0;bottom:0;left:calc(100% + 32px);width:200px;padding-top:56px}
+  .rail-inner{position:sticky;top:32px;display:flex;flex-direction:column;gap:2px}
+  .rail a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:9px;color:#9fb0c6;text-decoration:none;font-size:14px;line-height:1.35;transition:background .2s,color .2s}
+  .rail a b{flex:none;width:18px;color:var(--mint);font-weight:800}
+  .rail a:hover{color:var(--paper);background:var(--slate-2)}
+  .rail a.here{color:var(--paper);background:var(--slate-2);box-shadow:inset 3px 0 0 var(--mint)}
+  .rail a.is-done span{text-decoration:line-through;text-decoration-color:#9fb0c688}
+}
+
+/* Touch screens: bigger targets and press feedback instead of hover */
+@media (pointer:coarse){
+  .num{width:46px;height:46px}
+  .steps>li{grid-template-columns:46px minmax(0,1fr);gap:0 16px}
+  .steps>li:not(:last-child)::after{left:22px;top:50px}
+  .copy{padding:13px 16px}
+  .social a{padding:13px 20px}
+  .icons a{width:44px;height:44px}
+  .num:active,.copy:active,.social a:active,.icons a:active,.guides a:active{transform:scale(.96)}
+  .num,.copy,.social a,.icons a{transition:transform .12s,background .2s,color .2s}
+}
