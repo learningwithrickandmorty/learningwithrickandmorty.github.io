@@ -193,3 +193,36 @@ body:not(.guide) .readbar{display:none}
   .num:active,.copy:active,.social a:active,.icons a:active,.guides a:active{transform:scale(.96)}
   .num,.copy,.social a,.icons a{transition:transform .12s,background .2s,color .2s}
 }
+
+/* Guide actions */
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.act{display:inline-flex;align-items:center;padding:11px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);
+  font:650 16px/1 "Bricolage",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,color .15s,transform .12s}
+.act:first-child{background:var(--ink);color:var(--paper)}
+.act.ok{background:var(--mint-deep);border-color:var(--mint-deep);color:#fff}
+.hint{margin:-4px 0 10px}
+@media (hover:hover) and (pointer:fine){.act:hover{background:var(--ink);color:var(--paper)}.act:first-child:hover{background:var(--mint-deep);border-color:var(--mint-deep)}}
+@media (pointer:coarse){.act{padding:13px 18px}.act:active{transform:scale(.96)}}
+
+/* Page-to-page: a cross-fade, and the tapped guide title becomes the page heading */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+}
+
+/* Desktop only: as you scroll the first 360 px, the portal recedes and a small ring joins the logo in a sticky bar */
+.bar-ring{display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    .bar{position:sticky;top:0;z-index:4;max-width:none;padding-left:max(22px,calc((100vw - 1036px)/2));padding-right:max(22px,calc((100vw - 1036px)/2))}
+    .bar::before{content:"";position:absolute;inset:0;z-index:-1;background:#142338e6;backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff14;
+      opacity:0;animation:fade-in linear both;animation-timeline:scroll(root);animation-range:0 90px}
+    .bar-ring{display:block;width:22px;height:22px;border-radius:50%;flex:none;
+      background:radial-gradient(circle,#eafff8 0 18%,#4fd9b1 45%,#1d8f78 62%,transparent 64%);box-shadow:0 0 12px 2px var(--glow);
+      opacity:0;transform:scale(.3);animation:ring-in linear both;animation-timeline:scroll(root);animation-range:140px 320px}
+    .portal{transform-origin:70% 30%;animation:recede linear both;animation-timeline:scroll(root);animation-range:0 360px}
+    @keyframes fade-in{to{opacity:1}}
+    @keyframes ring-in{to{opacity:1;transform:none}}
+    @keyframes recede{to{opacity:0;transform:translateY(-60px) scale(.55)}}
+  }
+}
