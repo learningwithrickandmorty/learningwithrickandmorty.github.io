@@ -21,6 +21,38 @@
     clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = "Copy"; b.classList.remove("ok"); }, 1600);
   }));
 
+  // Guide actions: share (the phone's share sheet when it has one), copy all commands.
+  const flash = (b, text) => {
+    const was = b.dataset.label || (b.dataset.label = b.textContent);
+    b.textContent = text; b.classList.add("ok");
+    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = was; b.classList.remove("ok"); }, 1600);
+  };
+  const copyText = async (text) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+  document.querySelectorAll(".share").forEach((b) => {
+    if (!(navigator.share && !mouse)) b.textContent = b.dataset.label = "Copy link";
+    b.addEventListener("click", async () => {
+      const url = location.href.split("#")[0];
+      if (navigator.share && !mouse) {
+        try { await navigator.share({ title: b.dataset.title, url }); } catch { /* closed the sheet */ }
+        return;
+      }
+      flash(b, (await copyText(url)) ? "Link copied" : "Copy the address bar");
+    });
+  });
+  document.querySelectorAll(".copy-all").forEach((b) => b.addEventListener("click", async () => {
+    if (await copyText(b.dataset.cmd)) { flash(b, "Copied"); if (!mouse && navigator.vibrate) navigator.vibrate(12); }
+    else flash(b, "Copy each step below");
+  }));
+
+  // "Today" and "Yesterday" instead of a date for fresh guides.
+  document.querySelectorAll(".g-date[data-posted]").forEach((el) => {
+    const t = new Date(el.dataset.posted);
+    if (isNaN(t)) return;
+    const day = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const diff = Math.round((day(new Date()) - day(t)) / 864e5);
+    if (diff === 0) el.textContent = "Today"; else if (diff === 1) el.textContent = "Yesterday";
+  });
+
   // Portal: one entrance on load (CSS), a pause toggle, and on desktop a slight pull toward the mouse.
   const ring = document.querySelector(".ring");
   if (ring) {
@@ -54,6 +86,8 @@
     const saved = store.get(key);
     const done = new Set((Array.isArray(saved) ? saved : []).filter((i) => Number.isInteger(i) && i >= 0 && i < steps.length));
     const progress = document.querySelector(".progress");
+    const hint = document.querySelector(".hint");
+    if (hint) { hint.textContent = (mouse ? "Click" : "Tap") + " a number when that step is done."; hint.hidden = false; }
     const rail = mouse ? buildRail() : null;
     const render = () => {
       steps.forEach((li, i) => {
@@ -103,7 +137,7 @@
 
   // Home: filter the guide list once it is long enough to need it.
   const list = document.querySelector(".guides");
-  if (list && list.children.length >= 6) {
+  if (list && list.children.length >= 15) {
     const label = document.createElement("label");
     label.className = "find";
     label.innerHTML = '<span class="sr">Find a guide</span><input type="search" placeholder="Find a guide (try docker)" autocomplete="off">';
