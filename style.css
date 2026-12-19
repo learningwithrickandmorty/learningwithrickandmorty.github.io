@@ -6,3 +6,8 @@ header a{color:var(--paper);text-decoration:none;font-weight:800;font-size:22px}
 h1{font-size:34px;line-height:1.15;margin:8px 0 18px}h2{font-size:21px;margin:32px 0 8px;color:var(--mint)}
 a{color:var(--mint)}p,li{color:#dbe5f3}.muted{color:var(--muted);font-size:15px}
 nav{margin-top:40px;padding-top:18px;border-top:1px solid #24344a;display:flex;gap:20px;flex-wrap:wrap}
+.social-block{margin:26px 0 6px}.social-lead{color:var(--muted);font-size:15px;margin:0 0 10px}
+.social{display:flex;gap:10px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;background:#0a1320;border:1px solid #24344a;color:var(--paper);text-decoration:none;font-weight:700;font-size:15px;line-height:1;transition:border-color .15s,color .15s,transform .15s}
+.social a:hover,.social a:focus-visible{border-color:var(--mint);color:var(--mint);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;fill:currentColor;flex:none}
