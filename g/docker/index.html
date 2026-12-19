@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Docker Desktop and run your first container · Learning with Rick and Morty</title><link rel="icon" href="/logo.png"><link rel="stylesheet" href="/style.css">
+<style>ol{padding-left:22px}li{margin:0 0 18px}pre{background:#0a1320;border:1px solid #24344a;border-radius:10px;padding:12px 14px;overflow-x:auto;margin:6px 0}
+code{font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mint)}
+button{background:var(--mint);color:var(--ink);border:0;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer}
+.email{display:flex;gap:8px;flex-wrap:wrap}.email input{flex:1;min-width:220px;padding:9px 12px;border-radius:8px;border:1px solid #24344a;background:#0a1320;color:var(--paper)}</style></head>
+<body><main><header><img src="/logo.png" alt=""><a href="/">Learning with Rick and Morty</a></header>
+<h1>Install Docker Desktop and run your first container</h1>
+<p>By the end you will have Docker Desktop installed and will have run your first container. You will see the message Hello from Docker! in your terminal.</p>
+<h2>Steps</h2><ol><li><p>Go to the Docker Desktop page on docker.com and click Download Docker Desktop.</p><p><a href="https://www.docker.com/products/docker-desktop/" rel="noopener">https://www.docker.com/products/docker-desktop/</a></p></li><li><p>Pick your system and run the installer.</p><p><a href="https://docs.docker.com/desktop/setup/install/windows-install/" rel="noopener">https://docs.docker.com/desktop/setup/install/windows-install/</a></p></li><li><p>On a Mac, drag the Docker whale icon into your Applications folder.</p><p><a href="https://docs.docker.com/desktop/setup/install/mac-install/" rel="noopener">https://docs.docker.com/desktop/setup/install/mac-install/</a></p></li><li><p>Open Docker Desktop once so the Docker engine starts.</p></li><li><p>Open Terminal and run the hello-world container.</p><pre><code>docker run hello-world</code></pre><button class="copy" data-cmd="docker run hello-world">Copy</button><p><a href="https://hub.docker.com/_/hello-world" rel="noopener">https://hub.docker.com/_/hello-world</a></p></li><li><p>Check that the output says Hello from Docker!</p><p><a href="https://docs.docker.com/learn/" rel="noopener">https://docs.docker.com/learn/</a></p></li></ol>
+<p class='muted'>Tip: The first time you run it, Docker downloads the hello-world image from Docker Hub. The container then does its one job and exits.</p>
+<h2>Official links</h2><ul><li><a href="https://www.docker.com/products/docker-desktop/" rel="noopener">https://www.docker.com/products/docker-desktop/</a></li><li><a href="https://docs.docker.com/desktop/setup/install/mac-install/" rel="noopener">https://docs.docker.com/desktop/setup/install/mac-install/</a></li><li><a href="https://docs.docker.com/desktop/setup/install/windows-install/" rel="noopener">https://docs.docker.com/desktop/setup/install/windows-install/</a></li><li><a href="https://hub.docker.com/_/hello-world" rel="noopener">https://hub.docker.com/_/hello-world</a></li><li><a href="https://docs.docker.com/learn/" rel="noopener">https://docs.docker.com/learn/</a></li></ul>
+
+<p class="muted">Watch the 60-second version on Instagram, YouTube and TikTok: @learningwithrickandmorty.</p>
+<nav><a href="/">Home</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a></nav>
+</main>
+<script>document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.cmd);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)})</script>
+</body></html>
